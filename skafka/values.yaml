@@ -26,7 +26,7 @@ kafka:
   
   # server.properties의 특정 키만 덮어쓰기. 사실상 extraConfig
   overrideConfiguration: # {}
-    # https://kafka.apache.org/42/configuration/broker-configs/
+    # https://kafka.apache.org/43/configuration/broker-configs/
     ################################################################################
     # [Broker Config에서 Topic 기본값 변경시]
     # 1. 파티션 수/RF 관련: 신규생성 토픽에만 적용 (기존 토픽에 소급적용 안됨)
@@ -54,16 +54,16 @@ kafka:
     # 모든 토픽의 minISR기본값 (default: 1)
     min.insync.replicas: 1
 
-    # 모든 토픽의 segment(roll) 분할 기간 단위를 1일로 설정  # default: 7일
+    # 모든 토픽의 segment(roll) 분할 기간 단위를 1일로 설정  # default: 7일 # ms기본값 사용시 hours무시됨 주의
     log.roll.ms: 86400000
 
     # 모든 토픽의 Record의 메타데이터 timestamp 타입 기본값  # default: CreateTime
     log.message.timestamp.type: LogAppendTime
-    
+
     # default: 100MB #    # 브로커에서 수신가능한 요청 크기 제한 (L4/Network)
     # socket.request.max.bytes: 104857600
 
-    # 10MB (default: 1MB) # 모든 토픽의 max.message.bytes(수신가능한 Record크기 제한, L7/App) 기본값 지정 # filebeat 기본 10MB에맞춤
+    # 10MB (default: 1MB) # 모든 토픽의 max.message.bytes(수신가능한 Record크기 제한, L7/App) 기본값 지정 # filebeat 기본읽기 10MB에맞춤
     # message.max.bytes: 10485760
 
   existingConfigmap: ""
