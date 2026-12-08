@@ -27,13 +27,14 @@ data:
       type: GAUGE
       labels:
         area: nonheap
-    - pattern: 'java.lang<type=GarbageCollector, name=(.+)><>CollectionTime'
+    # GC MBean은 name, type 순으로 매칭된다 (java.lang<name=G1 Young Generation, type=GarbageCollector>)
+    - pattern: 'java.lang<name=(.+), type=GarbageCollector><>CollectionTime'
       name: jvm_gc_collection_seconds_sum
       type: GAUGE
       valueFactor: 0.001  # ms → 초
       labels:
         gc: "$1"
-    - pattern: 'java.lang<type=GarbageCollector, name=(.+)><>CollectionCount'
+    - pattern: 'java.lang<name=(.+), type=GarbageCollector><>CollectionCount'
       name: jvm_gc_collection_seconds_count
       type: GAUGE
       labels:
