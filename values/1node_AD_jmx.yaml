@@ -315,6 +315,9 @@ kafka:
           replacement: '{{ include "common.names.fullname" . }}'
         - targetLabel: strimzi_io_name
           replacement: '{{ include "common.names.fullname" . }}-kafka'
+        # 사이드카가 내보내서 container가 jmx-exporter로 붙는다. 대시보드는 container="kafka"로 찾는다.
+        - targetLabel: container
+          replacement: kafka
       metricRelabelings: []
       honorLabels: false
       jobLabel: ""

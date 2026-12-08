@@ -23,6 +23,12 @@
   - Strimzi 예제 규칙을 쓰면 Strimzi Grafana 대시보드를 그대로 쓸 수 있다. skafka 기본값 (`kafka.metrics.jmx.enabled` 켜면 적용)
   - bitnami 차트는 `metrics.jmx.config` 뒤에 자체 규칙을 항상 덧붙이므로, 규칙을 바꾸려면 `existingConfigmap`으로 전체를 지정해야 한다
   - 대시보드가 쓰는 라벨(`strimzi_io_cluster` 등)은 ServiceMonitor `relabelings`로 붙인다
+- 사이드카 방식에서 JVM 메트릭 (heap, GC, 스레드, FD)
+  - Strimzi는 javaagent 방식이라 JVM 메트릭이 기본으로 나오고, Strimzi 예제 규칙에는 JVM 규칙이 없다
+  - 사이드카는 규칙에 걸린 MBean만 내보내므로, 그대로 쓰면 Strimzi 대시보드의 JVM·FD 패널이 비어 있다
+  - skafka는 `java.lang` 규칙을 ConfigMap에 덧붙여 javaagent 방식과 같은 이름(`jvm_memory_used_bytes`, `jvm_gc_collection_seconds_*`, `jvm_threads_current`, `process_open_fds`)으로 내보낸다. 이미지 수정은 필요 없다
+  - FD 패널은 `container="kafka"`로 찾는데 사이드카 메트릭에는 `container="jmx-exporter"`가 붙으므로 relabelings로 바꾼다
+- Strimzi 대시보드의 CPU·메모리·디스크 패널은 JMX가 아니라 kubelet/cAdvisor 메트릭(`container_cpu_usage_seconds_total`, `container_memory_usage_bytes`, `kubelet_volume_stats_available_bytes`)을 쓴다. Prometheus 쪽에서 kubelet을 수집해야 나온다
 - `kafka_server_under_replicated_partitions`  
   (데이터 무결성 위협 즉시 감지)
 - `kafka_controller_active_controller_count`  

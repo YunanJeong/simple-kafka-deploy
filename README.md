@@ -15,32 +15,32 @@ Kubernetes용 대시보드, Kafka, Kafka-ui, Kafka-connect를 포함한다.
 
 ```shell
 # helm install {releaseName} {chart} -f {customValue.yaml}
-helm install kfk skafka-3.1.0.tgz
+helm install kfk skafka-3.1.1.tgz
 
 # 주로 private ip로 외부노출되는 환경, WSL, local VM에 사용
-helm install kfk skafka-3.1.0.tgz -f values/1node_AD.yaml
-helm install kfk skafka-3.1.0.tgz -f values/3node_HA_AD.yaml
+helm install kfk skafka-3.1.1.tgz -f values/1node_AD.yaml
+helm install kfk skafka-3.1.1.tgz -f values/3node_HA_AD.yaml
 
 # 주로 public ip로 외부노출되는 환경, EC2, 클라우드에 사용
-helm install kfk skafka-3.1.0.tgz -f values/1node.yaml
-helm install kfk skafka-3.1.0.tgz -f values/3node_HA.yaml
+helm install kfk skafka-3.1.1.tgz -f values/1node.yaml
+helm install kfk skafka-3.1.1.tgz -f values/3node_HA.yaml
 
 # 브로커 JMX 메트릭 포함 (ServiceMonitor CRD 필요. 없으면 --set kafka.metrics.serviceMonitor.enabled=false)
 # (커넥트 메트릭은 javaagent jar 포함 이미지가 필요해 제외)
-helm install kfk skafka-3.1.0.tgz -f values/1node_AD_jmx.yaml
+helm install kfk skafka-3.1.1.tgz -f values/1node_AD_jmx.yaml
 
 # Quick Start
-helm install kfk https://github.com/YunanJeong/simple-kafka-deploy/releases/download/v3.1.0/skafka-3.1.0.tgz \
--f https://github.com/YunanJeong/simple-kafka-deploy/releases/download/v3.1.0/1node_AD.yaml
+helm install kfk https://github.com/YunanJeong/simple-kafka-deploy/releases/download/v3.1.1/skafka-3.1.1.tgz \
+-f https://github.com/YunanJeong/simple-kafka-deploy/releases/download/v3.1.1/1node_AD.yaml
 
-helm install kfk https://github.com/YunanJeong/simple-kafka-deploy/releases/download/v3.1.0/skafka-3.1.0.tgz \
--f https://github.com/YunanJeong/simple-kafka-deploy/releases/download/v3.1.0/3node_HA_AD.yaml
+helm install kfk https://github.com/YunanJeong/simple-kafka-deploy/releases/download/v3.1.1/skafka-3.1.1.tgz \
+-f https://github.com/YunanJeong/simple-kafka-deploy/releases/download/v3.1.1/3node_HA_AD.yaml
 
-helm install kfk https://github.com/YunanJeong/simple-kafka-deploy/releases/download/v3.1.0/skafka-3.1.0.tgz \
--f https://github.com/YunanJeong/simple-kafka-deploy/releases/download/v3.1.0/1node.yaml
+helm install kfk https://github.com/YunanJeong/simple-kafka-deploy/releases/download/v3.1.1/skafka-3.1.1.tgz \
+-f https://github.com/YunanJeong/simple-kafka-deploy/releases/download/v3.1.1/1node.yaml
 
-helm install kfk https://github.com/YunanJeong/simple-kafka-deploy/releases/download/v3.1.0/skafka-3.1.0.tgz \
--f https://github.com/YunanJeong/simple-kafka-deploy/releases/download/v3.1.0/3node_HA.yaml
+helm install kfk https://github.com/YunanJeong/simple-kafka-deploy/releases/download/v3.1.1/skafka-3.1.1.tgz \
+-f https://github.com/YunanJeong/simple-kafka-deploy/releases/download/v3.1.1/3node_HA.yaml
 ```
 
 ### Values 파일설명
@@ -127,10 +127,10 @@ kubectl delete pvc {pvcName}
 
 ```sh
 # 차트의 default value 참고하여 custom value 파일 작성
-helm show values skafka-3.1.0.tgz
+helm show values skafka-3.1.1.tgz
 
 # 업데이트
-helm upgrade kfk skafka-3.1.0.tgz -f values/my-values.yaml
+helm upgrade kfk skafka-3.1.1.tgz -f values/my-values.yaml
 ```
 
 ## skafka 차트 수정 시 참고
