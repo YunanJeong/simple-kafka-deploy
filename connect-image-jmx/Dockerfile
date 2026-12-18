@@ -15,8 +15,9 @@ COPY plugins/* /opt/bitnami/kafka/plugins/
 ######################################
 # 외부파일 다운로드 (외부저장소 또는 내 저장소 링크 사용)
 ######################################
+# url_requirements.txt에서 #으로 시작하는 줄(주석)과 빈 줄은 빼고 받는다
 RUN cd /opt/bitnami/kafka/plugins \
-    && wget -i url_requirements.txt
+    && grep -vE '^\s*(#|$)' url_requirements.txt | wget -i -
 
 ######################################
 # 커넥터 등 플러그인 설치

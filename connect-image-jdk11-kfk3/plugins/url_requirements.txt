@@ -1,1 +1,2 @@
+# haje01 포크 JDBC (public)
 https://github.com/haje01/kafka-connect-jdbc/releases/download/v10.5.2%2B0.0.1/haje01-kafka-connect-jdbc-10.5.2+0.0.1.zip
